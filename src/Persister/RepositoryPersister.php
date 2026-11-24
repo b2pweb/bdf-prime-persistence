@@ -5,6 +5,8 @@ namespace Bdf\Prime\Persistence\Persister;
 use Bdf\Prime\Repository\RepositoryInterface;
 use Bdf\Prime\Repository\Write\BufferedWriter;
 
+use function spl_object_id;
+
 /**
  * Handle persistence for a single repository
  */
@@ -56,7 +58,7 @@ final class RepositoryPersister
      */
     public function detach($entity): void
     {
-        unset($this->entities[spl_object_hash($entity)]);
+        unset($this->entities[spl_object_id($entity)]);
     }
 
     /**
@@ -110,12 +112,12 @@ final class RepositoryPersister
      */
     public function contains($entity): bool
     {
-        return isset($this->entities[spl_object_hash($entity)]);
+        return isset($this->entities[spl_object_id($entity)]);
     }
 
     private function push($entity, string $operation): void
     {
-        $id = spl_object_hash($entity);
+        $id = spl_object_id($entity);
 
         if (isset($this->entities[$id])) {
             $this->entities[$id]->operation = $operation;
